@@ -88,7 +88,8 @@ gutenberg_download <- function(
         gutenberg_id = as.integer(.y),
         text = .x,
       )
-    )
+    ),
+    ptype = tibble::tibble(gutenberg_id = integer(), text = character())
   )
 
   if (length(meta_fields) == 0) {
