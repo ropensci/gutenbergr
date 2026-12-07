@@ -55,5 +55,5 @@ Language: en-US
 LazyData: TRUE
 LazyDataCompression: xz
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1
 Config/roxygen2/markdown: TRUE

@@ -16,7 +16,7 @@ letter code if one exists, otherwise three letter.}
 }
 }
 \usage{
-data(gutenberg_languages)
+gutenberg_languages
 }
 \description{
 Data frame with metadata about the languages of each Project

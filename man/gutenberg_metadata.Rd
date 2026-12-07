@@ -29,7 +29,7 @@ example, audiobooks). If not, cannot be retrieved with
 }
 }
 \usage{
-data(gutenberg_metadata)
+gutenberg_metadata
 }
 \description{
 Selected fields of metadata about each of the Project Gutenberg works.
