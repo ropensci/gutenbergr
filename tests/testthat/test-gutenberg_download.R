@@ -124,3 +124,53 @@ test_that("gutenberg_tidy_metadata handles literal duplicates in source metadata
   expect_equal(nrow(out), 1)
   expect_equal(out$title, "Redundant")
 })
+
+test_that("gutenberg_download returns empty tibble when no books download", {
+  with_gutenberg_cache({
+    testthat::local_mocked_bindings(
+      try_gutenberg_download = function(url) NULL,
+      .package = "gutenbergr"
+    )
+
+    out <- gutenberg_download(
+      99999999,
+      mirror = "http://mock-mirror.com",
+      use_cache = FALSE
+    )
+    expect_identical(
+      out,
+      tibble::tibble(gutenberg_id = integer(), text = character())
+    )
+
+    out_meta <- gutenberg_download(
+      99999999,
+      mirror = "http://mock-mirror.com",
+      meta_fields = c("title", "author"),
+      use_cache = FALSE
+    )
+    expect_identical(
+      out_meta,
+      tibble::tibble(
+        gutenberg_id = integer(),
+        text = character(),
+        title = character(),
+        author = character()
+      )
+    )
+
+    out_empty <- gutenberg_download(
+      integer(),
+      mirror = "http://mock-mirror.com",
+      meta_fields = "title",
+      use_cache = FALSE
+    )
+    expect_identical(
+      out_empty,
+      tibble::tibble(
+        gutenberg_id = integer(),
+        text = character(),
+        title = character()
+      )
+    )
+  })
+})
