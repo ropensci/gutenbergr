@@ -12,7 +12,9 @@ export(gutenberg_get_mirror)
 export(gutenberg_strip)
 export(gutenberg_works)
 importFrom(readMDTable,read_md_table)
-importFrom(rlang,"%||%")
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(rlang,.env)
+importFrom(rlang,
+  "%||%",
+  ":=",
+  .data,
+  .env
+)
