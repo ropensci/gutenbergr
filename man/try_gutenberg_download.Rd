@@ -14,6 +14,9 @@ A character vector of lines of text or \code{NULL} if the book could not be
 downloaded.
 }
 \description{
-Try to download book using various URLs
+Project Gutenberg books can be available in one or more filenames,
+depending on encoding and compression. \code{try_gutenberg_download}
+attempts to download a book using various combinations of these options.
+Compressed \code{.zip} files are preferred.
 }
 \keyword{internal}

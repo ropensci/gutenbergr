@@ -33,7 +33,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item rOpenSci (\href{https://ror.org/019jywm96}{ROR}) [funder]
+  \item rOpenSci (ROR: 019jywm96, \verb{https://ror.org/019jywm96}) [funder]
 }
 
 }
