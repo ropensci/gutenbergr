@@ -145,6 +145,11 @@ gutenberg_path_from_id <- function(gutenberg_id) {
 
 #' Try to download book using various URLs
 #'
+#' Project Gutenberg books can be available in one or more filenames,
+#' depending on encoding and compression. `try_gutenberg_download`
+#' attempts to download a book using various combinations of these options.
+#' Compressed `.zip` files are preferred.
+#'
 #' @param url The base URL of a book.
 #'
 #' @return A character vector of lines of text or `NULL` if the book could not be

@@ -5,7 +5,7 @@
 #' may not be perfect.
 #'
 #' @details
-#' This function identifies the  Project Gutenberg "start" and "end" markers.
+#' This function identifies the Project Gutenberg "start" and "end" markers.
 #' It also attempts to strip out initial metadata paragraphs (such as
 #' "Produced by...", "Transcribed from...", etc.).
 #'
