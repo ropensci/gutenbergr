@@ -23,13 +23,14 @@
 #' * The files in the cache are `.rds` files that have already been processed
 #'   into a `tbl_df`.
 #'
-#' @return A two column `tbl_df` (see [tibble::tibble()]) with one row for each
+#' @return A `tbl_df` (see [tibble::tibble()]) with one row for each
 #'   line of the text or texts, with columns:
 #' \describe{
 #'   \item{gutenberg_id}{Integer column with the Project Gutenberg ID of
 #'   each text}
 #'   \item{text}{A character vector of lines of text}
 #' }
+#'   Additional columns will be added if `meta_fields` is specified.
 #'
 #' @examplesIf interactive()
 #' # Download "The Count of Monte Cristo"
@@ -106,7 +107,7 @@ gutenberg_download <- function(
 #' @return A named character vector of urls.
 #' @keywords internal
 gutenberg_url <- function(gutenberg_id, mirror, verbose) {
-  gutenberg_id <- flatten_gutenberg_id(gutenberg_id)
+  gutenberg_id <- validate_gutenberg_id(flatten_gutenberg_id(gutenberg_id))
   mirror <- mirror %||% gutenberg_get_mirror(verbose = verbose)
   path <- gutenberg_path_from_id(gutenberg_id)
   rlang::set_names(
@@ -115,17 +116,41 @@ gutenberg_url <- function(gutenberg_id, mirror, verbose) {
   )
 }
 
-#' Subset gutenberg_id from df if necessary
+#' Subset `gutenberg_id` from `data.frame` if necessary
 #'
 #' @inheritParams gutenberg_download
 #' @return A character vector of `gutenberg_id` values.
 #' @keywords internal
 flatten_gutenberg_id <- function(gutenberg_id) {
   if (is.data.frame(gutenberg_id)) {
-    # Useful for output of gutenberg_works()
+    if (!"gutenberg_id" %in% names(gutenberg_id)) {
+      cli::cli_abort("Column `gutenberg_id` not found in data frame.")
+    }
     gutenberg_id <- gutenberg_id[["gutenberg_id"]]
   }
+
   as.character(gutenberg_id)
+}
+
+#' Validate `gutenberg_id`
+#'
+#' @inheritParams gutenberg_download
+#' @return A character vector of `gutenberg_id` values.
+#' @keywords internal
+validate_gutenberg_id <- function(gutenberg_id) {
+  invalid_ids <- is.na(gutenberg_id) | !grepl("^[0-9]+$", gutenberg_id)
+
+  if (any(invalid_ids)) {
+    invalid_ids <- unique(gutenberg_id[invalid_ids])
+    invalid_ids[is.na(invalid_ids)] <- "<NA>"
+
+    cli::cli_abort(c(
+      "!" = "Invalid {.arg gutenberg_id} values: {.val {invalid_ids}}.",
+      "i" = "Each ID must contain only digits and must not be missing; for example, {.val 123}."
+    ))
+  }
+
+  gutenberg_id
 }
 
 #' Construct a Project Gutenberg path from an ID

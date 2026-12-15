@@ -20,6 +20,17 @@ test_that("flatten_gutenberg_id works", {
   )
 })
 
+test_that("validate_gutenberg_id works", {
+  expect_identical(
+    validate_gutenberg_id(c("1", "23", "456")),
+    c("1", "23", "456")
+  )
+  expect_error(
+    validate_gutenberg_id(c("1", "23", "not_an_id")),
+    "not_an_id"
+  )
+})
+
 test_that("gutenberg_download works", {
   local_dl_and_read()
   with_gutenberg_cache({

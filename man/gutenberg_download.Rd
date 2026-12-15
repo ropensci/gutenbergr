@@ -39,13 +39,14 @@ into a \code{tbl_df}.
 }}
 }
 \value{
-A two column \code{tbl_df} (see \code{\link[tibble:tibble]{tibble::tibble()}}) with one row for each
+A \code{tbl_df} (see \code{\link[tibble:tibble]{tibble::tibble()}}) with one row for each
 line of the text or texts, with columns:
 \describe{
 \item{gutenberg_id}{Integer column with the Project Gutenberg ID of
 each text}
 \item{text}{A character vector of lines of text}
 }
+Additional columns will be added if \code{meta_fields} is specified.
 }
 \description{
 Download one or more works by their Project Gutenberg IDs into a data frame

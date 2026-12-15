@@ -2,7 +2,7 @@
 % Please edit documentation in R/gutenberg_download.R
 \name{flatten_gutenberg_id}
 \alias{flatten_gutenberg_id}
-\title{Subset gutenberg_id from df if necessary}
+\title{Subset \code{gutenberg_id} from \code{data.frame} if necessary}
 \usage{
 flatten_gutenberg_id(gutenberg_id)
 }
@@ -15,6 +15,6 @@ containing a \code{gutenberg_id} column, such as from the results of
 A character vector of \code{gutenberg_id} values.
 }
 \description{
-Subset gutenberg_id from df if necessary
+Subset \code{gutenberg_id} from \code{data.frame} if necessary
 }
 \keyword{internal}
